@@ -1,0 +1,29 @@
+{% extends 'main.html' %}
+{% block content %}
+<h1>This is cart page</h1>
+<center>
+    <table border="1">
+        <tr>
+            <th>S1.No</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total price</th>
+            <th>Remove</th>
+        </tr>
+        {% for item in cartproducts %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{item.pname}}</td>
+            <td>{{item.pcategory}}</td>
+            <td>{{item.price}}</td>
+            <td><a href="{% url 'decrement' item.id %}">-</a> {{item.quantity}} <a href="{% url 'increment' item.id %}">+</a></td>
+            <td>{{item.totalprice}}</td>
+            <td><a href="{% url 'remove' item.id %}">Remove</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h1>TOTAL AMOUNT: {{TA}}</h1>
+</center>
+{% endblock %}

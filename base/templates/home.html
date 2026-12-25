@@ -1,0 +1,29 @@
+{% extends 'main.html' %}
+{% block content %}
+    <h1>This is home page</h1>
+    {% for i in category %}  
+    <form action="">
+        <input type="submit" value="{{i}}" name="cat">
+    </form>
+    {% endfor %}
+    <a href="{% url 'home' %}">All Products</a>
+    <center>
+        {% if no_match %}
+        <h1>No Products Found...!</h1>
+        {% endif %}
+
+        {% for i in all_products %}
+
+        {% if trend %}
+            <h1>Trending Now..!!!</h1>
+        {% endif %}
+
+        {% if offer %}
+            <h1>50% OFF..!!!</h1>
+        {% endif %}
+        <img src="{{i.pimage.url}}" alt="" style="height: 50px; width: 50px;"><br>
+        {{i.pname}} // {{i.pdesc}} // {{i.price}} <br>
+        <a href="{% url 'addtocart' i.id %}">Add to Cart</a><br>
+        {% endfor %}
+    </center>
+{% endblock %}

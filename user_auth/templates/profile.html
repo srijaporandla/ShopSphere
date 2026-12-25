@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h1>This is profile page</h1>
+<center>
+    <h1>
+        User: {{request.user}} <br>
+        Verified: {{request.user.is_authenticated}} <br>
+        First_Name: {{request.user.first_name}} <br>
+        Last_Name: {{request.user.last_name}} <br>
+        Email: {{request.user.email}} <br>
+        UserName: {{request.user.username}}
+    </h1>
+    <a href="{% url 'reset_pass' %}">RESET PASSWORD</a>
+</center>
+{% endblock %}

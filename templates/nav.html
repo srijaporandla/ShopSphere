@@ -1,0 +1,63 @@
+<nav>
+    <div class="logo">
+        <h1>Shopsphere</h1>
+
+    </div>
+    <div class="links">
+        {% if user.is_authenticated %}
+            {% if search_bar %}
+                <a href="{% url 'home' %}">HOME</a>
+                <a href="{% url 'cart' %}">CART({{cartproducts_count}})</a>
+                <a href="{% url 'profile' %}">PROFILE({{request.user.username}})</a>
+                <a href="{% url 'logout_' %}">LOGOUT</a>
+                <a href="">SUPPORT</a>
+                <a href="">KNOWUS</a>
+            {% else %}
+            <form action="">
+                <input type="text" name="q" id="" placeholder="search">
+                <button type="submit">Submit</button>
+            </form>
+            <form action="">
+                <input type="submit" value="trending" name="trending">
+            </form>
+
+            <form action="">
+                <input type="submit" value="offer" name="offer">
+            </form>
+
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'cart' %}">CART({{cartproducts_count}})</a>
+        
+            <a href="{% url 'profile' %}">PROFILE({{request.user.username}})</a>
+            <a href="{% url 'logout_' %}">LOGOUT</a>
+            <a href="{% url 'support' %}">SUPPORT</a>
+            <a href="{% url 'knowus' %}">KNOWUS</a>
+            {% endif %}
+        {% else %}
+            {% if search_bar %}
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'login_' %}">LOGIN</a>
+            <a href="{% url 'support' %}">SUPPORT</a>
+            <a href="{% url 'knowus' %}">KNOWUS</a>
+            {% else %}
+            <form action="">
+                <input type="text" name="q" id="" placeholder="search">
+                <button type="submit">Submit</button>
+            </form>
+
+            <form action="">
+                <input type="submit" value="trending" name="trending">
+            </form>
+
+            <form action="">
+                <input type="submit" value="offer" name="offer">
+            </form>
+            
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'login_' %}">LOGIN</a>
+            <a href="{% url 'support' %}">SUPPORT</a>
+            <a href="{% url 'knowus' %}">KNOWUS</a>
+            {% endif %}
+        {% endif %}
+    </div>
+</nav>

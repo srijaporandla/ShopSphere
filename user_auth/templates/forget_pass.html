@@ -1,0 +1,19 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h1>This is forget page</h1>
+<center>
+    {% if error %}
+    <h1>User Not Found ...</h1>
+    {% endif %}
+
+    <form action="" method="POST">
+        {% csrf_token %}
+        <label for="">Enter Username:</label>
+        <input type="text" name="username" id="">
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</center>
+{% endblock %}
